@@ -11,7 +11,7 @@
  * 因此部署后的主题、配色、背景与本地原博客完全一致。
  *
  * 用法：
- *   node tools/export-static.mjs --out=dist --public-url=https://8sdghg4nzm-rgb.github.io/shiguang
+ *   node tools/export-static.mjs --out=dist --public-url=https://shiguang-blog.github.io/shiguang
  * 可选参数：
  *   --php=php             PHP 可执行文件（默认取环境变量 PHP_BIN 或 PATH 中的 php）
  *   --port=8099           导出时临时 PHP 服务器端口
@@ -34,7 +34,7 @@ function opt(name, def) {
 
 const OUT = path.resolve(ROOT, String(opt('out', 'dist')));
 const SITE = path.resolve(ROOT, String(opt('site', 'site')));
-const PUBLIC_URL = String(opt('public-url', 'https://8sdghg4nzm-rgb.github.io/shiguang')).replace(/\/+$/, '');
+const PUBLIC_URL = String(opt('public-url', 'https://shiguang-blog.github.io/shiguang')).replace(/\/+$/, '');
 const SRC_URL = String(opt('src-url', 'http://127.0.0.1:8080')).replace(/\/+$/, '');
 const PHP = String(opt('php', process.env.PHP_BIN || 'php'));
 const PORT = Number(opt('port', '8099'));

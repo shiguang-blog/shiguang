@@ -7,7 +7,7 @@
 
   /* ================= 配置与状态 ================= */
 
-  var CFG = { owner: '8sdghg4nzm-rgb', repo: 'shiguang', branch: 'main' };
+  var CFG = { owner: 'shiguang-blog', repo: 'shiguang', branch: 'main' };
   var API = 'https://api.github.com';
   var LS_TOKEN = 'sg_admin_token_v1';
   var BLOG_ROOT = new URL('../', location.href).href;

@@ -1,7 +1,7 @@
 # 拾光 · GitHub Pages 静态站（含在线后台）
 
-线上地址：<https://8sdghg4nzm-rgb.github.io/shiguang/>  
-在线后台：<https://8sdghg4nzm-rgb.github.io/shiguang/admin/>
+线上地址：<https://shiguang-blog.github.io/shiguang/>  
+在线后台：<https://shiguang-blog.github.io/shiguang/admin/>
 
 ## 这个仓库是什么
 
@@ -34,14 +34,14 @@ tools/preview.mjs            本地预览 dist/（模拟 Pages 子路径）
 
 ### 方式一：在线后台（推荐，不用装任何东西）
 
-1. 打开 <https://8sdghg4nzm-rgb.github.io/shiguang/admin/>；
+1. 打开 <https://shiguang-blog.github.io/shiguang/admin/>；
 2. 输入 GitHub 细粒度令牌登录（只保存在当前浏览器的 `localStorage`，只发往 `api.github.com`）；
 3. 在后台写文章 / 改页面 / 调设置 / 管理音乐，点保存即提交到本仓库，Actions 自动重新部署。
 
 **创建令牌的步骤**（GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token）：
 
 - Resource owner：你自己的账号
-- Repository access：**Only select repositories** → 只勾选 `8sdghg4nzm-rgb/shiguang`
+- Repository access：**Only select repositories** → 只勾选 `shiguang-blog/shiguang`
 - Repository permissions → **Contents: Read and write**（Metadata 会自动带上 Read-only）
 - 设置有效期后生成，把 `github_pat_…` 整串粘贴到后台登录框
 

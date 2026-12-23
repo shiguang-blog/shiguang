@@ -37,7 +37,7 @@ jobs:
         run: php tools/import-content.php --site=site --content=content
 
       - name: Export static site (Typecho + Cuckoo theme)
-        run: node tools/export-static.mjs --php=php --out=dist --public-url=https://8sdghg4nzm-rgb.github.io/shiguang
+        run: node tools/export-static.mjs --php=php --out=dist --public-url=https://shiguang-blog.github.io/shiguang
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
