@@ -1,0 +1,8 @@
+{
+  "name": "shiguang-blog",
+  "private": true,
+  "description": "拾光博客静态导出构建工具依赖",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

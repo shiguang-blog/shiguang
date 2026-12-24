@@ -33,6 +33,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install build dependencies
+        run: npm install --no-audit --no-fund
+
       - name: Import content from content/
         run: php tools/import-content.php --site=site --content=content
 

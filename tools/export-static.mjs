@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { optimizeSite } from './optimize-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -709,6 +710,9 @@ async function main() {
       fs.cpSync(adminSrc, path.join(OUT, 'admin'), { recursive: true });
       console.log('[copy] admin');
     }
+
+    /* 体积优化：图片压缩为 WebP、CSS 合并、脚本 defer、图片懒加载（不改主题外观） */
+    await optimizeSite(OUT);
 
     console.log(`[done] 页面 ${saved.length} 个，搜索索引文章 ${index.length} 篇`);
     console.log('[done] ' + saved.sort().join(' '));

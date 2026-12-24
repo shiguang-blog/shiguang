@@ -20,15 +20,26 @@ admin/                       在线管理后台（纯静态页面，浏览器直
 tools/import-content.php     构建期：把 content/ 导入擦除后的 SQLite
 tools/export-static.mjs      构建期：启动 PHP 渲染 Typecho → 抓取 HTML/CSS/JS → 输出 dist/
 tools/export-content.php     把本地 Typecho 数据库导出为 content/（本地写作 → 线上内容层的迁移工具）
+tools/optimize-site.mjs      构建期：图片压成 WebP、合并 CSS/JS、脚本 defer、图片懒加载（不改主题外观）
 tools/preview.mjs            本地预览 dist/（模拟 Pages 子路径）
+package.json                 构建依赖（sharp，用于图片压缩）
 .github/workflows/deploy.yml Actions：导入 content/ → 静态导出 → 部署 Pages
 ```
 
 每次推送 `main`（或手动运行 Actions），构建流程是：
 
-1. `php tools/import-content.php --site=site --content=content` 把 `content/` 全量重建进 SQLite；
-2. `node tools/export-static.mjs …` 用 PHP 真实渲染整站并抓取为 `dist/`；
-3. 上传并部署到 GitHub Pages，约 1~2 分钟后生效。
+1. `npm install` 安装 `sharp`（图片压缩用）；
+2. `php tools/import-content.php --site=site --content=content` 把 `content/` 全量重建进 SQLite；
+3. `node tools/export-static.mjs …` 用 PHP 真实渲染整站并抓取为 `dist/`，随后自动执行 `tools/optimize-site.mjs` 做体积优化；
+4. 上传并部署到 GitHub Pages，约 1~2 分钟后生效。
+
+### 性能优化（tools/optimize-site.mjs）
+
+- 图片：背景、侧边栏、头像、随机封面等压缩为大尺寸 WebP（60MB+ 随机封面 → 约 2MB），并改写全部引用；
+- CSS/JS：主题的 8 个 CSS 合并为 `site-bundle.css`，十余个 JS 合并为 `site-bundle.js`，并加 `defer`、页脚内联脚本延后到 `DOMContentLoaded`；
+- 页面没有代码块时不打包 highlight.js、没有公式时不打包 KaTeX（自动检测，出现即重新启用），主题里对它们的调用已加空实现兜底；
+- 所有 `<img>` 加 `loading="lazy" decoding="async"`（抽屉图、评论表情不再抢占首屏）；背景图预加载、favicon 换成 64px PNG。
+- 若环境中未安装 `sharp`，导出仍可完成，只是跳过优化并打印警告。
 
 ## 如何更新内容
 
@@ -75,6 +86,7 @@ runtime/php/php.exe pages-repo/tools/export-content.php --db=site/usr/blog.db --
 
 ```bash
 # 在 pages-repo 目录下
+npm install
 ../runtime/php/php.exe tools/import-content.php --site=site --content=content
 node tools/export-static.mjs --php="../runtime/php/php.exe" --out=dist --public-url=http://127.0.0.1:8123/shiguang
 node tools/preview.mjs --port=8123
